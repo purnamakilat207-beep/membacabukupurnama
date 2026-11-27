@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaman tidak ditemukan — Membaca Buku Purnama</title>
+<meta name="theme-color" content="#f3efe5">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>
+  try {
+    var theme = localStorage.getItem("purnama.theme");
+    if (theme === '"dark"' || theme === "dark") {
+      document.documentElement.dataset.theme = "dark";
+      document.querySelector('meta[name="theme-color"]').content = "#141613";
+    }
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --paper: #f3efe5;
+    --card: #fbf8f1;
+    --ink: #20231e;
+    --muted: #6e6a5f;
+    --line: #d9d1c1;
+    --accent: #2f5d4a;
+    --accent-2: #a85a35;
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: clamp(20px, 4vw, 40px);
+    background:
+      radial-gradient(1000px 560px at 88% -12%, rgba(168, 90, 53, .09), transparent 60%),
+      radial-gradient(800px 460px at -12% 18%, rgba(47, 93, 74, .09), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+  .sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .moon {
+    position: absolute;
+    top: clamp(-180px, -10vh, -90px);
+    right: clamp(-140px, -4vw, -40px);
+    width: clamp(320px, 44vw, 600px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fdfaf1 0%, #f2e9d8 52%, #e3d6bf 100%);
+    box-shadow: inset -16px -20px 44px rgba(120, 100, 70, .12), 0 30px 80px rgba(120, 100, 70, .1);
+    opacity: .9;
+  }
+  .hills {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: clamp(120px, 20vh, 230px);
+    opacity: .85;
+  }
+  .top, .bottom, main { position: relative; z-index: 1; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .sigil {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 40px;
+    border-radius: 4px 9px 9px 4px;
+    background: linear-gradient(150deg, #3f6b56, #244536);
+    color: #f4efe2;
+    font-family: var(--serif);
+    font-size: 21px;
+    box-shadow: inset 3px 0 0 rgba(0, 0, 0, .22), 0 5px 12px rgba(30, 50, 40, .2);
+  }
+  .brand strong { display: block; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
+  .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 9.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+  main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    width: min(700px, 100%);
+    padding: clamp(40px, 8vh, 90px) 0 clamp(30px, 5vh, 60px);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 0 0 18px;
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  .kicker::before { content: ""; width: 38px; height: 1px; background: currentColor; opacity: .55; }
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(64px, 13vw, 132px);
+    font-weight: 500;
+    line-height: .85;
+    letter-spacing: -.045em;
+  }
+  h1 em { color: var(--accent-2); font-style: italic; font-weight: 500; }
+  p {
+    max-width: 44ch;
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .btn.primary:hover { background: #244536; }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1.8;
+    text-transform: uppercase;
+  }
+  .bottom p { margin: 0; max-width: none; color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #141613;
+    --card: #1a1d19;
+    --ink: #e7e1d3;
+    --muted: #9b9587;
+    --line: #2e332c;
+    --accent: #8fbfa4;
+    --accent-2: #d08a63;
+  }
+  html[data-theme="dark"] .moon {
+    background: linear-gradient(145deg, #3a3b2f, #2a2c23 55%, #1e2019);
+    box-shadow: inset -16px -20px 44px rgba(0, 0, 0, .35), 0 30px 80px rgba(0, 0, 0, .28);
+    opacity: .5;
+  }
+  html[data-theme="dark"] .hills { opacity: .18; }
+  html[data-theme="dark"] .btn.primary:hover { background: #a6d0b8; }
+  @media (max-width: 560px) {
+    main { justify-content: flex-end; padding-top: 16vh; }
+    h1 { font-size: clamp(58px, 20vw, 92px); }
+    .bottom { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <span class="moon"></span>
+  <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path d="M0 236c150-44 258-18 392-52 142-36 230-84 380-58 134 23 212 78 342 58 120-18 216-56 326-34v150H0Z" fill="#e3e8de" opacity=".85"/>
+    <path d="M0 268c172-30 300-4 438-28 146-26 256-58 398-32 146 27 238 58 352 42 96-14 174-30 252-18v68H0Z" fill="#d8ded2" opacity=".6"/>
+  </svg>
+</div>
+
+<header class="top">
+  <a class="brand" href="/" data-home aria-label="Membaca Buku Purnama, beranda">
+    <span class="sigil" aria-hidden="true">P</span>
+    <span><strong>Membaca Buku Purnama</strong><small>ruang baca</small></span>
+  </a>
+</header>
+
+<main>
+  <p class="kicker">404 · halaman tidak ditemukan</p>
+  <h1>Halaman<br><em>tidak ada</em><br>di rak.</h1>
+  <p>Tautannya mungkin salah, atau halaman sudah dipindahkan. Buku-bukunya tetap menunggu — kembali ke rak, atau biarkan satu buku dipilih untukmu.</p>
+  <div class="actions">
+    <a class="btn primary" href="/" data-home>Kembali ke rak <span aria-hidden="true">→</span></a>
+    <button class="btn" id="randomBtn" type="button">Buka buku acak</button>
+  </div>
+</main>
+
+<footer class="bottom">
+  <p>Membaca Buku Purnama · ruang baca pribadi</p>
+  <p>Teks dari domain publik</p>
+</footer>
+
+<script>
+  (function () {
+    var base = location.pathname.indexOf("/membacabukupurnama") === 0 ? "/membacabukupurnama/" : "/";
+    document.querySelectorAll("[data-home]").forEach(function (a) { a.href = base; });
+
+    document.getElementById("randomBtn").addEventListener("click", function () {
+      var btn = this;
+      btn.disabled = true;
+      fetch(base + "books/manifest.json")
+        .then(function (r) { return r.json(); })
+        .then(function (books) {
+          var b = books[Math.floor(Math.random() * books.length)];
+          location.href = base + "reader.html?b=" + encodeURIComponent(b.slug);
+        })
+        .catch(function () {
+          location.href = base + "reader.html?b=enchiridion";
+        });
+    });
+  })();
+</script>
+</body>
+</html>

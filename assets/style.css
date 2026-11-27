@@ -129,7 +129,7 @@ button { cursor: pointer; }
 }
 
 .btn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--ink) 28%, transparent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #f7f2e7; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .btn.primary:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
 .btn.ghost { background: color-mix(in srgb, var(--card) 55%, transparent); }
 .btn.small { min-height: 34px; padding: 0 13px; font-size: 12.5px; }
@@ -643,6 +643,7 @@ html.gate-unlocked .gate { display: none; }
 .gate.is-leaving {
   transform: translateY(100%);
   visibility: hidden;
+  box-shadow: 0 28px 70px rgba(45, 38, 25, .22);
 }
 
 .gate::after {
@@ -1060,6 +1061,15 @@ html[data-theme="dark"] .gate-hills { opacity: .18; }
   .gate-kicker { font-size: 9px; letter-spacing: .2em; }
   .gate-lede { font-size: 13.5px; }
   .gate-quote blockquote { font-size: 16.5px; }
+}
+
+@media (max-width: 760px) and (max-height: 780px) {
+  .gate-main { padding-top: 8vh; padding-bottom: 2vh; }
+  .gate-main h1 { font-size: clamp(40px, 12.5vw, 60px); }
+  .gate-lede { margin-top: 14px; font-size: 13px; line-height: 1.6; }
+  .gate-form { margin-top: 18px; }
+  .gate-foot { gap: 10px; padding-top: 14px; }
+  .gate-quote blockquote { font-size: 16px; }
 }
 
 @media (max-height: 720px) and (min-width: 761px) {

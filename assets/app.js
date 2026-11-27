@@ -275,6 +275,8 @@
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
     store.set("theme", theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === "dark" ? "#141613" : "#f3efe5";
     $("#themeBtn").textContent = theme === "dark" ? "☀" : "☾";
     $("#themeBtn").setAttribute("aria-label", theme === "dark" ? "Tema terang" : "Tema gelap");
   }

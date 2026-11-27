@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membaca Buku Purnama</title>
+<meta name="theme-color" content="#f3efe5">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/reader.css">
+</head>
+<body data-theme="paper">
+
+<header class="reader-bar">
+  <a class="back" href="index.html" aria-label="Kembali ke rak">←</a>
+  <div class="reader-title">
+    <strong id="rTitle">Memuat…</strong>
+    <span id="rAuthor"></span>
+  </div>
+  <div class="reader-count" id="rCount"></div>
+  <div class="reader-pct" id="rPct">0%</div>
+  <div class="reader-actions">
+    <button class="rbtn needs-server" id="tocBtn" type="button" aria-label="Daftar isi">
+      <span class="ico">☰</span><span class="lbl">Isi</span>
+    </button>
+    <button class="rbtn needs-server" id="searchBtn" type="button" aria-label="Cari di buku">
+      <span class="ico">⌕</span><span class="lbl">Cari</span>
+    </button>
+    <button class="rbtn needs-server" id="markBtn" type="button" aria-label="Tandai halaman">
+      <span class="ico">＋</span><span class="lbl">Tandai</span>
+    </button>
+    <button class="rbtn" id="settingsBtn" type="button" aria-label="Pengaturan baca">
+      <span class="ico">Aa</span><span class="lbl">Tampilan</span>
+    </button>
+    <button class="rbtn" id="fullBtn" type="button" aria-label="Layar penuh">
+      <span class="ico">⛶</span>
+    </button>
+  </div>
+</header>
+
+<div class="reader-body">
+  <aside class="reader-side" id="side" aria-hidden="true">
+    <div class="side-head">
+      <div class="side-tabs" role="tablist">
+        <button class="side-tab active" data-tab="toc" type="button">Daftar isi</button>
+        <button class="side-tab" data-tab="marks" type="button">Tanda</button>
+        <button class="side-tab" data-tab="info" type="button">Info</button>
+      </div>
+      <button class="side-close" id="sideClose" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div class="side-content" id="sideContent"></div>
+  </aside>
+
+  <div class="frame-wrap">
+    <div class="limited-note" id="limitedNote" hidden>
+      Fitur daftar isi dan progres butuh server. Jalankan <b>start.sh</b> untuk pengalaman penuh.
+    </div>
+    <div class="search-bar" id="searchBar" hidden>
+      <input id="searchInput" type="search" placeholder="Cari kata di buku…" autocomplete="off" aria-label="Cari di buku">
+      <button id="searchPrev" type="button" aria-label="Hasil sebelumnya">↑</button>
+      <button id="searchNext" type="button" aria-label="Hasil berikutnya">↓</button>
+      <button id="searchClose" type="button" aria-label="Tutup pencarian">×</button>
+    </div>
+    <iframe id="bookFrame" title="Isi buku"></iframe>
+  </div>
+</div>
+
+<div class="reader-foot" id="readerFoot" title="Klik untuk melompat">
+  <span id="footBar"></span>
+</div>
+
+<div class="settings" id="settings" hidden>
+  <div class="settings-head">
+    <strong>Tampilan baca</strong>
+    <button id="settingsClose" type="button" aria-label="Tutup">×</button>
+  </div>
+
+  <div class="set-row">
+    <span class="set-label">Tema</span>
+    <div class="seg" id="themeSeg">
+      <button data-value="paper" type="button">Terang</button>
+      <button data-value="sepia" type="button">Sepia</button>
+      <button data-value="dark" type="button">Gelap</button>
+    </div>
+  </div>
+
+  <div class="set-row">
+    <span class="set-label">Ukuran huruf</span>
+    <div class="stepper">
+      <button id="sizeDown" type="button" aria-label="Perkecil huruf">A−</button>
+      <span id="sizeValue">19</span>
+      <button id="sizeUp" type="button" aria-label="Perbesar huruf">A+</button>
+    </div>
+  </div>
+
+  <div class="set-row">
+    <span class="set-label">Lebar baris</span>
+    <div class="seg" id="measureSeg">
+      <button data-value="28" type="button">Sempit</button>
+      <button data-value="34" type="button">Normal</button>
+      <button data-value="40" type="button">Lebar</button>
+    </div>
+  </div>
+
+  <div class="set-row">
+    <span class="set-label">Jarak baris</span>
+    <div class="seg" id="leadingSeg">
+      <button data-value="1.55" type="button">Rapat</button>
+      <button data-value="1.75" type="button">Normal</button>
+      <button data-value="1.95" type="button">Longgar</button>
+    </div>
+  </div>
+
+  <div class="set-row">
+    <span class="set-label">Huruf</span>
+    <div class="seg" id="fontSeg">
+      <button data-value="serif" type="button">Serif</button>
+      <button data-value="sans" type="button">Sans</button>
+    </div>
+  </div>
+
+  <button class="settings-reset" id="settingsReset" type="button">Kembalikan ke awal</button>
+</div>
+
+<div class="side-backdrop" id="sideBackdrop" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/books.js"></script>
+<script src="assets/reader.js"></script>
+</body>
+</html>

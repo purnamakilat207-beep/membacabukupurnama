@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membaca Buku Purnama — Ruang Baca</title>
+<meta name="description" content="Ruang baca pribadi: 15 buku filsafat, sastra, dan pemikiran Indonesia. Baca pelan-pelan, pahami dalam-dalam.">
+<meta name="theme-color" content="#070b09">
+<meta property="og:title" content="Membaca Buku Purnama — Ruang Baca">
+<meta property="og:description" content="Filsafat, sastra, dan pemikiran Indonesia dalam satu rak. 15 buku, satu ruang untuk membaca tanpa buru-buru.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  try {
+    var saved = localStorage.getItem("purnama.name");
+    var force = /(?:^|[?&])masuk=1(?:&|$)/.test(location.search);
+    document.documentElement.classList.add(saved && !force ? "gate-unlocked" : "gate-locked");
+  } catch (e) {
+    document.documentElement.classList.add("gate-locked");
+  }
+</script>
+<noscript><style>.gate{display:none!important}html,body{overflow:auto!important}</style></noscript>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-sky" aria-hidden="true">
+    <div class="gate-stars" id="gateStars"></div>
+    <div class="moon-wrap">
+      <span class="moon-glow"></span>
+      <span class="moon"></span>
+    </div>
+    <svg class="gate-hills" viewBox="0 0 1440 300" preserveAspectRatio="none">
+      <path d="M0 236c150-44 258-18 392-52 142-36 230-84 380-58 134 23 212 78 342 58 120-18 216-56 326-34v150H0Z" fill="#0a100d"/>
+      <path d="M0 268c172-30 300-4 438-28 146-26 256-58 398-32 146 27 238 58 352 42 96-14 174-30 252-18v68H0Z" fill="#0d1511" opacity=".9"/>
+    </svg>
+  </div>
+
+  <div class="gate-frame">
+    <header class="gate-top">
+      <a class="gate-brand" href="index.html" aria-label="Membaca Buku Purnama">
+        <span class="gate-sigil" aria-hidden="true"></span>
+        <span><strong>Purnama</strong><small>membaca buku</small></span>
+      </a>
+    </header>
+
+    <main class="gate-main">
+      <p class="gate-kicker">Ruang baca pribadi · 15 buku</p>
+      <h1 id="gateTitle">Buku-buku<br><em>menunggu</em><br>dibaca.</h1>
+      <p class="gate-lede">Filsafat, sastra, dan pemikiran Indonesia dalam satu rak. Tidak perlu buru-buru — satu halaman sudah cukup untuk malam ini.</p>
+
+      <form class="gate-form" id="gateForm" novalidate>
+        <label class="gate-label" for="gateName">Namamu</label>
+        <div class="gate-field">
+          <input id="gateName" name="name" type="text" maxlength="28" placeholder="Tulis nama atau panggilan" autocomplete="name" spellcheck="false">
+          <button class="gate-submit" type="submit"><span>Masuk</span><span class="gate-arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="gate-help">Boleh dikosongkan. Nama hanya tersimpan di perangkat ini.</p>
+      </form>
+    </main>
+
+    <footer class="gate-foot">
+      <figure class="gate-quote">
+        <blockquote id="gateQuote">Ada buku yang datang tepat waktu, seperti bulan setelah hujan.</blockquote>
+        <figcaption>Purnama · ruang baca</figcaption>
+      </figure>
+      <p class="gate-footnote">Teks dari Standard Ebooks<br>dan Wikisumber Indonesia</p>
+    </footer>
+  </div>
+</div>
+
+<div id="site">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="Membaca Buku Purnama, beranda">
+        <span class="brand-mark">P</span>
+        <span class="brand-text"><strong>Membaca Buku Purnama</strong><small>ruang baca</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="btn small" id="shareBtn" type="button">Bagikan</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">15 buku · satu ruang</p>
+        <h1>Baca pelan-pelan.<br><em>Pahami dalam-dalam.</em></h1>
+        <p class="lede">Filsafat, sastra, dan pemikiran Indonesia dalam satu rak. Progres bacamu tersimpan otomatis — tinggal buka dan lanjutkan.</p>
+        <div class="hero-actions">
+          <a class="btn primary" id="continueBtn" href="reader.html?b=enchiridion">Mulai membaca</a>
+          <a class="btn ghost" href="#rak">Lihat rak</a>
+        </div>
+        <p class="hero-note" id="continueNote">Disusun dari yang paling ringan. Satu buku, satu waktu.</p>
+      </div>
+      <div class="hero-stack" id="heroStack" aria-hidden="true"></div>
+    </section>
+
+    <section class="wrap stats" aria-label="Ringkasan bacaan">
+      <div class="stat" style="--i:0"><strong id="statBooks">15</strong><span>Buku</span></div>
+      <div class="stat" style="--i:1"><strong id="statReading">0</strong><span>Sedang dibaca</span></div>
+      <div class="stat" style="--i:2"><strong id="statDone">0</strong><span>Selesai</span></div>
+      <div class="stat" style="--i:3"><strong id="statMinutes">0</strong><span>Menit membaca</span></div>
+    </section>
+
+    <section class="wrap shelf" id="rak">
+      <div class="shelf-head">
+        <div>
+          <h2>Rak buku</h2>
+          <p>Pilih satu. Warna dan urutan membantu, bukan aturan.</p>
+        </div>
+        <label class="search">
+          <input id="search" type="search" placeholder="Cari judul, penulis, tema…" autocomplete="off" aria-label="Cari buku">
+        </label>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Saring buku">
+        <button class="chip active" data-filter="all" type="button">Semua</button>
+        <button class="chip" data-filter="id" type="button">Indonesia</button>
+        <button class="chip" data-filter="en" type="button">Inggris</button>
+        <button class="chip" data-filter="reading" type="button">Sedang dibaca</button>
+        <button class="chip" data-filter="done" type="button">Selesai</button>
+      </div>
+
+      <div class="grid" id="bookGrid"></div>
+      <p class="empty" id="empty" hidden>Tidak ada buku yang cocok. Coba kata lain.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Membaca Buku Purnama · ruang baca pribadi. Teks dari domain publik: Standard Ebooks dan Wikisumber Indonesia.</span>
+      <span>Dibuat untuk dibaca, bukan dikumpulkan. <button class="linklike" id="exitBtn" type="button">Keluar</button></span>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="shareModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <h3 id="shareTitle">Bagikan ruang baca</h3>
+    <p id="shareText">Buka alamat ini dari HP atau laptop lain yang tersambung ke Wi-Fi yang sama. Selama server Membaca Buku Purnama menyala, mereka bisa membaca di sini.</p>
+    <div class="share-box">
+      <input id="shareUrl" readonly value="Memuat alamat…">
+      <button class="btn small" id="copyBtn" type="button">Salin</button>
+    </div>
+    <p id="shareHint">Alamat lokal hanya bisa dibuka di perangkat ini.</p>
+    <button class="btn ghost modal-close" id="shareClose" type="button">Tutup</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/books.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

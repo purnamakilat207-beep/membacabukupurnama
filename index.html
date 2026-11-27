@@ -9,6 +9,17 @@
 <meta property="og:title" content="Membaca Buku Purnama — Ruang Baca">
 <meta property="og:description" content="Filsafat, sastra, dan pemikiran Indonesia dalam satu rak. 15 buku, satu ruang untuk membaca tanpa buru-buru.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Membaca Buku Purnama">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://purnamakilat207-beep.github.io/membacabukupurnama/">
+<meta property="og:image" content="https://purnamakilat207-beep.github.io/membacabukupurnama/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Membaca Buku Purnama — 15 buku, satu rak. Baca pelan-pelan, pahami dalam-dalam.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Membaca Buku Purnama — Ruang Baca">
+<meta name="twitter:description" content="Filsafat, sastra, dan pemikiran Indonesia dalam satu rak. 15 buku, satu ruang untuk membaca tanpa buru-buru.">
+<meta name="twitter:image" content="https://purnamakilat207-beep.github.io/membacabukupurnama/assets/og.png">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,6 +28,10 @@
     var saved = localStorage.getItem("purnama.name");
     var force = /(?:^|[?&])masuk=1(?:&|$)/.test(location.search);
     document.documentElement.classList.add(saved && !force ? "gate-unlocked" : "gate-locked");
+    var theme = localStorage.getItem("purnama.theme");
+    if (theme === '"dark"' || theme === "dark") document.documentElement.dataset.theme = "dark";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = document.documentElement.dataset.theme === "dark" ? "#141613" : "#f3efe5";
   } catch (e) {
     document.documentElement.classList.add("gate-locked");
   }

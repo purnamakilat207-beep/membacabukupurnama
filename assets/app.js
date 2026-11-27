@@ -78,23 +78,6 @@
     return new URL(".", location.href).href;
   };
 
-  var makeStars = function () {
-    var box = $("#gateStars");
-    if (!box || box.childElementCount) return;
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < 80; i += 1) {
-      var star = document.createElement("i");
-      star.style.setProperty("--x", (Math.random() * 100).toFixed(2) + "%");
-      star.style.setProperty("--y", (Math.random() * 74).toFixed(2) + "%");
-      star.style.setProperty("--s", (Math.random() * 1.5 + 0.6).toFixed(2) + "px");
-      star.style.setProperty("--o", (Math.random() * 0.55 + 0.22).toFixed(2));
-      star.style.setProperty("--d", (Math.random() * 6 + 4).toFixed(2) + "s");
-      star.style.setProperty("--delay", (-Math.random() * 10).toFixed(2) + "s");
-      frag.appendChild(star);
-    }
-    box.appendChild(frag);
-  };
-
   var gateQuotes = [
     "Ada buku yang datang tepat waktu, seperti bulan setelah hujan.",
     "Tidak perlu buru-buru. Satu halaman sudah cukup untuk malam ini.",
@@ -119,7 +102,6 @@
     }
 
     if (site) site.inert = true;
-    makeStars();
     var savedName = store.get("name", "");
     if (input && savedName && savedName !== "Pembaca") input.value = savedName;
     if (input && window.matchMedia("(min-width: 761px)").matches) {
@@ -133,15 +115,24 @@
       try {
         if (history.replaceState) history.replaceState(null, "", location.pathname);
       } catch (e) {}
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var delay = reduceMotion ? 40 : 900;
+
+      applyGreeting(name);
       gate.classList.add("is-leaving");
-      if (site) site.inert = false;
+      if (site) {
+        site.inert = false;
+        site.classList.add("is-entering");
+      }
       setTimeout(function () {
         document.documentElement.classList.remove("gate-locked");
         document.documentElement.classList.add("gate-unlocked");
         gate.hidden = true;
-        applyGreeting(name);
         window.scrollTo(0, 0);
-      }, 740);
+      }, delay);
+      setTimeout(function () {
+        if (site) site.classList.remove("is-entering");
+      }, delay + 1200);
     });
   }
 
@@ -150,7 +141,15 @@
     if (!exit) return;
     exit.addEventListener("click", function () {
       try { localStorage.removeItem("purnama.name"); } catch (e) {}
-      location.replace(location.pathname + "?masuk=1");
+      var site = $("#site");
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (site) {
+        site.classList.remove("is-entering");
+        site.classList.add("is-leaving");
+      }
+      setTimeout(function () {
+        location.replace(location.pathname + "?masuk=1");
+      }, reduceMotion ? 20 : 480);
     });
   }
 

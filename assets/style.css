@@ -1072,12 +1072,24 @@ html[data-theme="dark"] .gate-hills { opacity: .18; }
   .gate-quote blockquote { font-size: 16px; }
 }
 
-@media (max-height: 720px) and (min-width: 761px) {
-  .gate-main { padding-top: 40px; padding-bottom: 34px; }
-  .gate-main h1 { font-size: clamp(50px, 7vw, 88px); }
-  .gate-lede { margin-top: 18px; }
-  .gate-form { margin-top: 24px; }
-  .gate-foot { padding-top: 18px; }
+@media (max-height: 880px) and (min-width: 761px) {
+  .gate-frame { padding-top: 24px; padding-bottom: 22px; }
+  .gate-main { padding-top: 34px; padding-bottom: 28px; }
+  .gate-main h1 { font-size: clamp(48px, 6.6vw, 86px); }
+  .gate-lede { margin-top: 16px; }
+  .gate-form { margin-top: 22px; }
+  .gate-foot { padding-top: 16px; }
+  .gate-quote blockquote { font-size: 18px; }
+}
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .gate-frame { padding-top: 16px; padding-bottom: 14px; }
+  .gate-main { padding-top: 18px; padding-bottom: 16px; }
+  .gate-main h1 { font-size: clamp(42px, 5.8vw, 70px); }
+  .gate-lede { margin-top: 12px; font-size: 14px; line-height: 1.6; }
+  .gate-form { margin-top: 14px; }
+  .gate-foot { padding-top: 10px; }
+  .gate-quote blockquote { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

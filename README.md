@@ -153,7 +153,7 @@ Setelah DNS aktif, alamat GitHub Pages tetap bekerja dan bisa dialihkan ke domai
 - **Enchiridion** — terjemahan Indonesia yang disusun untuk proyek ini.
 - **Cormorant Garamond** dan **Inter** — SIL Open Font License, disajikan dari folder `assets/fonts/`.
 
-Semua karya sastra di sini sudah masuk domain publik. Situs menyimpan salinan teks agar bisa dibaca kapan saja, tanpa iklan dan tanpa pelacakan.
+Semua karya sastra di sini sudah masuk domain publik. Situs menyimpan salinan teks agar bisa dibaca kapan saja, tanpa iklan dan tanpa skrip pelacak.
 
 ---
 

@@ -42,6 +42,7 @@ Urutan di atas adalah alur yang enak diikuti: mulai dari yang ringan, lalu masuk
 - **Rak yang bisa dicari.** Cari judul, penulis, atau tema; saring berdasarkan bahasa dan status bacaan.
 - **Progres otomatis.** Halaman terakhir, persentase, dan buku yang sedang dibaca tersimpan di browser.
 - **Pembaca yang nyaman.** Daftar isi, pencarian kata, tanda halaman, ukuran huruf, lebar baris, jarak baris, pilihan serif/sans, dan tiga tema: kertas, sepia, gelap.
+- **Ilustrasi pembuka.** Setiap buku punya satu plat ilustrasi asli yang mengikuti temanya — pilar dan amphora untuk buku Stoik, bambu dan gunung untuk Tao Te Ching, peta Nusantara untuk Madilog — sehingga halaman pembuka tidak hanya berisi teks.
 - **Pintasan keyboard.** Membaca tanpa banyak klik.
 - **Bagikan.** Tombol **Bagikan** menampilkan alamat publik saat dibuka dari GitHub Pages, atau alamat Wi-Fi saat dijalankan lokal.
 - **Halaman 404 yang tetap ramah.** Tautan yang salah diarahkan kembali ke rak, dengan pilihan membuka buku acak.

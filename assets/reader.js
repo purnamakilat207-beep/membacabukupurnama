@@ -173,6 +173,43 @@
     $$(".needs-server").forEach(function (el) { el.hidden = true; });
   }
 
+  var PLATES = {
+    enchiridion: "Pilar Yunani, amphora, laurel, dan lampu minyak",
+    meditations: "Karang laurel, lengkungan Romawi, dan gulungan",
+    tao: "Bambu, gunung berkabut, dan perahu di sungai",
+    walden: "Danau, kabin kayu, dan pohon pinus",
+    russell: "Burung hantu, tumpukan buku, dan lampu baca",
+    confession: "Gereja Rusia di tengah ladang gandum",
+    siddhartha: "Pohon bodhi, perahu, dan bunga teratai",
+    seneca: "Tablet lilin, gulungan, dan lampu Romawi",
+    discourses: "Amfiteater Yunani dan seorang pembicara",
+    notes: "Lampu jalan Petersburg, salju, dan lengkungan jembatan",
+    dorian: "Cermin berlapis emas, mawar, dan belati",
+    chairil: "Mesin tik, bulan, dan atap Jakarta",
+    madilog: "Peta Nusantara, kompas, dan buku terbuka",
+    "aksi-massa": "Massa dan spanduk di depan gedung kolonial",
+    gerpolek: "Jalan hutan, peta, dan kompas"
+  };
+
+  function injectPlate() {
+    if (!doc || !doc.body || doc.querySelector(".plate")) return;
+    var motif = PLATES[slug];
+    var header = doc.querySelector(".book-title");
+    if (!motif || !header) return;
+    var fig = doc.createElement("figure");
+    fig.className = "plate";
+    var img = doc.createElement("img");
+    img.src = "../assets/art/" + slug + ".svg";
+    img.alt = "Ilustrasi " + (book ? book.title : slug) + ": " + motif;
+    img.width = 1200;
+    img.height = 675;
+    var cap = doc.createElement("figcaption");
+    cap.textContent = motif;
+    fig.appendChild(img);
+    fig.appendChild(cap);
+    header.insertAdjacentElement("afterend", fig);
+  }
+
   function onFrameLoad() {
     try {
       win = frame.contentWindow;
@@ -189,6 +226,7 @@
     doc.addEventListener("keydown", handleKey);
 
     applyLive();
+    injectPlate();
     buildToc();
     setPct(pct);
     setTimeout(restoreScroll, 80);

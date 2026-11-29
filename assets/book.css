@@ -136,6 +136,45 @@ html[data-theme="dark"] .plate img {
   filter: brightness(.86) contrast(.98) saturate(.92);
 }
 
+/* ---------------------------------------------------------------- translate hint */
+.translate-hint {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: .7em 1.2em;
+  border-bottom: 1px solid var(--rule);
+  background: var(--note-bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: .72em;
+  line-height: 1.5;
+}
+
+.translate-hint span { flex: 1; }
+
+.translate-hint button {
+  flex: 0 0 auto;
+  width: 2em;
+  height: 2em;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.2em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.translate-hint button:hover { background: var(--rule); }
+
+@media print {
+  .translate-hint { display: none; }
+}
+
 /* ---------------------------------------------------------------- text */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--serif);

@@ -549,6 +549,17 @@
     $("#markBtn").addEventListener("click", addMark);
     $("#fullBtn").addEventListener("click", toggleFullscreen);
 
+    if (book.lang === "en") {
+      var translateBtn = $("#translateBtn");
+      translateBtn.hidden = false;
+      translateBtn.addEventListener("click", function () {
+        var url = new URL(frameURL(), location.href);
+        url.searchParams.set("from", "reader");
+        url.searchParams.set("at", Math.round(pct));
+        window.open(url.href, "_blank", "noopener");
+      });
+    }
+
     $("#settingsBtn").addEventListener("click", function () {
       settingsPanel.hidden = !settingsPanel.hidden;
     });

@@ -46,6 +46,7 @@ PAGE = """<!DOCTYPE html>
 <div class="book-wrap">
 {content}
 </div>
+<script src="../assets/book.js"></script>
 </body>
 </html>
 """

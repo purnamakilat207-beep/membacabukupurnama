@@ -43,6 +43,7 @@ Urutan di atas adalah alur yang enak diikuti: mulai dari yang ringan, lalu masuk
 - **Progres otomatis.** Halaman terakhir, persentase, dan buku yang sedang dibaca tersimpan di browser.
 - **Pembaca yang nyaman.** Daftar isi, pencarian kata, tanda halaman, ukuran huruf, lebar baris, jarak baris, pilihan serif/sans, dan tiga tema: kertas, sepia, gelap.
 - **Ilustrasi pembuka.** Setiap buku punya satu plat ilustrasi asli yang mengikuti temanya — pilar dan amphora untuk buku Stoik, bambu dan gunung untuk Tao Te Ching, peta Nusantara untuk Madilog — sehingga halaman pembuka tidak hanya berisi teks.
+- **Terjemahan browser.** Buku berbahasa Inggris punya tombol **Terjemah** yang membuka buku di tab baru, tempat fitur terjemahan Brave/Chrome bisa membaca seluruh halaman.
 - **Pintasan keyboard.** Membaca tanpa banyak klik.
 - **Bagikan.** Tombol **Bagikan** menampilkan alamat publik saat dibuka dari GitHub Pages, atau alamat Wi-Fi saat dijalankan lokal.
 - **Halaman 404 yang tetap ramah.** Tautan yang salah diarahkan kembali ke rak, dengan pilihan membuka buku acak.
@@ -57,7 +58,7 @@ Urutan di atas adalah alur yang enak diikuti: mulai dari yang ringan, lalu masuk
 4. Tekan **b** untuk menandai halaman, lalu atur huruf dan tema sesuai selera.
 5. Progres tersimpan sendiri. Tutup tab, buka lagi, dan lanjutkan.
 
-Buku berbahasa Inggris tetap nyaman dibaca dengan terjemahan browser: klik ikon terjemahan di bilah alamat, atau klik kanan halaman lalu pilih **Terjemahkan ke bahasa Indonesia**.
+Buku berbahasa Inggris tetap nyaman dibaca dengan terjemahan browser. Tekan **Terjemah** di pembaca: buku terbuka di tab baru sebagai halaman utuh, lalu klik ikon terjemahan di bilah alamat Brave/Chrome — atau klik kanan halaman dan pilih **Terjemahkan ke bahasa Indonesia**. Cara ini dipakai karena isi buku di pembaca biasa berada di dalam bingkai yang tidak ikut diterjemahkan browser.
 
 ## Pintasan
 

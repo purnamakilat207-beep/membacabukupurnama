@@ -5,7 +5,7 @@
 
   var hint = document.createElement("div");
   hint.className = "translate-hint";
-  hint.innerHTML = '<span>Buku ini berbahasa Inggris. Klik ikon terjemahan di bilah alamat browser, lalu pilih Indonesia.</span>' +
+  hint.innerHTML = '<span>Buku berbahasa Inggris. Klik ikon terjemahan di bilah alamat browser, atau klik kanan → Terjemahkan ke Indonesia.</span>' +
     '<button type="button" aria-label="Tutup petunjuk">×</button>';
   hint.querySelector("button").addEventListener("click", function () {
     hint.remove();

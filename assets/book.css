@@ -151,6 +151,7 @@ html[data-theme="dark"] .plate img {
   font-family: var(--sans);
   font-size: .72em;
   line-height: 1.5;
+  hyphens: none;
 }
 
 .translate-hint span { flex: 1; }
